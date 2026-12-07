@@ -1,0 +1,17 @@
+.format-hint { margin-top: 7px; }
+#record-id { font-family: ui-monospace, "Cascadia Mono", monospace; }
+#record-id[aria-invalid="true"] { border-color: #a22735; }
+
+.lookup-record dl {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 8px 0 0;
+}
+
+.lookup-record dt { color: var(--muted); }
+.lookup-record dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 420px) {
+  .lookup-record dl { grid-template-columns: minmax(0, 6.5em) minmax(0, 1fr); }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>迎新资料查询 · 建职新程</title>
+  <link rel="stylesheet" href="/chaoxing-checkin/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="lookup.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><span class="wordmark">建职新程</span></header>
+  <main>
+    <div class="intro">
+      <h1>迎新资料查询</h1>
+      <p>按学生、报到、住宿或包裹编号查询相关资料。</p>
+      <nav class="travel-links" aria-label="迎新服务">
+        <a href="https://robot.chaoxing.com/coze/web?unitId=353067&amp;robotId=586ffb2271f040e492afb4e306cb0588" target="_blank" rel="noopener noreferrer">报到咨询</a>
+      </nav>
+    </div>
+
+    <div class="layout">
+      <section class="card setup" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading">输入编号</h2>
+        <form id="lookup-form" autocomplete="off">
+          <div class="field">
+            <label for="record-id">迎新编号</label>
+            <input id="record-id" type="text" placeholder="XN-STU-00001" spellcheck="false" autocapitalize="characters" aria-describedby="format-hint">
+            <p class="privacy format-hint" id="format-hint">支持 XN-STU、XN-REG、XN-ACC、XN-PKG，末尾为五位数字。</p>
+          </div>
+          <button class="primary" id="submit-lookup" type="submit" disabled>查询</button>
+          <noscript><p>请开启 JavaScript 后查询。</p></noscript>
+        </form>
+      </section>
+
+      <section class="card result" aria-labelledby="result-heading">
+        <h2 id="result-heading">查询结果</h2>
+        <p class="empty-state" id="lookup-status" role="status">输入完整编号后查询。</p>
+        <div id="lookup-results" class="lookup-results"></div>
+      </section>
+    </div>
+
+    <p class="source-note">正式报到时间、地点和材料以校方通知为准。</p>
+  </main>
+</body>
+</html>

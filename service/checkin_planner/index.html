@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>到校报到计划 · 建职新程</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><span class="wordmark">建职新程</span></header>
+  <main>
+    <div class="intro">
+      <h1>到校报到计划</h1>
+      <p>按你的抵达安排，生成出发前、到校后和后续办理清单。</p>
+      <nav id="travel" class="travel-links" aria-label="出行直达">
+        <a href="https://webapp.didi.cn/" target="_blank" rel="noopener noreferrer">滴滴打车</a>
+        <a href="https://kyfw.12306.cn/otn/leftTicket/init" target="_blank" rel="noopener noreferrer">铁路12306</a>
+        <a href="https://www.caac.gov.cn/INDEX/HLFW/GNHBCXXXY/" target="_blank" rel="noopener noreferrer">民航局航班查询</a>
+        <a href="https://robot.chaoxing.com/coze/web?unitId=353067&amp;robotId=3ca7b9f393d54505afb47c72bab55a4e" target="_blank" rel="noopener noreferrer">EMC 票务比选</a>
+      </nav>
+    </div>
+
+    <div class="layout">
+      <section class="card setup" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">填写安排</h2>
+        <form id="planner-form" autocomplete="off">
+          <fieldset>
+            <legend>抵达时间</legend>
+            <label for="arrival" class="visually-hidden">抵达时间确定情况</label>
+            <select id="arrival">
+              <option value="unknown">尚未确定日期</option>
+              <option value="known">已确定日期</option>
+            </select>
+            <div class="arrival-fields" id="arrival-fields" hidden>
+              <div><label for="date">抵达日期</label><input id="date" type="date" disabled></div>
+              <div><label for="time">抵达时间（选填）</label><input id="time" type="time" disabled></div>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="campus">报到校区</label>
+            <select id="campus">
+              <option value="unknown">尚未确认校区</option>
+              <option value="ecology">生态校区</option>
+              <option value="xinhua">新华校区</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dorm">是否住校</label>
+            <select id="dorm">
+              <option value="undecided">尚未确定</option>
+              <option value="yes">计划住校</option>
+              <option value="no">计划校外住宿</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="parcel">包裹状态</label>
+            <select id="parcel">
+              <option value="undecided">尚未确定是否寄件</option>
+              <option value="none">无包裹，行李随身携带</option>
+              <option value="planned">计划寄件，尚未寄出</option>
+              <option value="in-transit">已寄出，运输中</option>
+              <option value="carrier-delivered">承运商显示送达</option>
+              <option value="ready">已收到校内领取通知</option>
+            </select>
+          </div>
+          <button class="primary" id="generate" type="submit" disabled>生成清单</button>
+          <noscript><p>请开启 JavaScript 以在当前设备生成清单。</p></noscript>
+        </form>
+        <p class="privacy">你填写的内容只在当前页面使用。刷新后会清空。</p>
+      </section>
+
+      <section class="card result" aria-labelledby="result-heading">
+        <div class="result-header">
+          <h2 id="result-heading" tabindex="-1">我的到校清单</h2>
+          <div class="actions" id="actions" hidden>
+            <button type="button" id="copy">复制</button>
+            <button type="button" id="print">打印</button>
+          </div>
+        </div>
+        <p id="empty-state" class="empty-state">填写安排后生成清单。行程未定时也可以先列出待确认事项。</p>
+        <div id="plan" hidden></div>
+        <p class="feedback" id="copy-status" role="status"></p>
+        <div id="copy-fallback" hidden>
+          <label for="copy-text">清单文本</label>
+          <textarea id="copy-text" readonly rows="6"></textarea>
+        </div>
+      </section>
+    </div>
+    <p class="source-note">正式报到时间、地点和材料以校方通知为准。</p>
+  </main>
+</body>
+</html>
